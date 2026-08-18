@@ -129,8 +129,8 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     freeMaterialUrl: "https://janeirobranco.bitrix24.site/",
     freeMaterialLabel: "Material Gratuito Oficial Janeiro Branco",
     recommendedLectures: ["Saúde Mental no Trabalho", "Riscos Psicossociais (NR-01)", "Gestão do Estresse"],
-    recommendedActionCombo: "Palestra + Sessão de Quick Massage in loco",
-    recommendedActionDescription: "Massagem relaxante expressa para alívio do estresse e descompressão da equipe."
+    recommendedActionCombo: "Sessão de massagem",
+    recommendedActionDescription: "Massagem relaxante para alívio do estresse e descompressão da equipe."
   },
   {
     month: "Março",
@@ -138,8 +138,8 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     description: "Prevenção e conscientização sobre a saúde integral feminina.",
     color: "#FCE7F3",
     recommendedLectures: ["Saúde Integral Feminina e Prevenção", "Prevenção de Câncer e Autocuidado", "Nutrição e Bem-estar da Mulher"],
-    recommendedActionCombo: "Palestra + Cupom / Check-up Mulher com desconto em folha",
-    recommendedActionDescription: "Incentivo a exames de rastreio preventivo e avaliação de bioimpedância in loco."
+    recommendedActionCombo: "Ação de Bem-Estar e Cuidados",
+    recommendedActionDescription: "Incentivo ao autocuidado e exames preventivos para a saúde da mulher."
   },
   {
     month: "Abril",
@@ -147,7 +147,7 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     description: "Segurança e Saúde no Trabalho - Prevenção de acidentes.",
     color: "#DCFCE7",
     recommendedLectures: ["Cultura de Segurança", "Prevenção de Acidentes", "Uso Correto de EPIs", "Percepção de Riscos"],
-    recommendedActionCombo: "Palestra + Blitz Ergonômica & Aferição de Pressão in loco",
+    recommendedActionCombo: "Blitz Ergonômica & Aferição de Pressão in loco",
     recommendedActionDescription: "Triagem física no local e orientação prática postural nos postos de trabalho."
   },
   {
@@ -156,7 +156,7 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     description: "Promoção de alimentação balanceada, hidratação e combate ao sedentarismo.",
     color: "#FEF9C3",
     recommendedLectures: ["Qualidade de Vida e Nutrição", "Ginástica Laboral", "Postura Correta", "Hidratação e Energia no Trabalho"],
-    recommendedActionCombo: "Palestra + Avaliação de Bioimpedância Corporal in loco",
+    recommendedActionCombo: "Avaliação de Bioimpedância Corporal in loco",
     recommendedActionDescription: "Mapeamento presencial de percentual de gordura, massa magra e índice metabólico."
   },
   {
@@ -167,7 +167,7 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     freeMaterialUrl: "https://vencerocancer.org.br/publicacao/cartilha-vacina-hpv/",
     freeMaterialLabel: "Cartilha Vacina HPV",
     recommendedLectures: ["ISTs (Infecções Sexualmente Transmissíveis)", "Vacinação do Adulto", "Hepatites Virais", "Prevenção do HPV"],
-    recommendedActionCombo: "Palestra + Vouchers para Vacinação / Triagem Preventiva",
+    recommendedActionCombo: "Vouchers para Vacinação / Triagem Preventiva",
     recommendedActionDescription: "Acesso facilitado com desconto a imunizantes do adulto e testes com total sigilo."
   },
   {
@@ -176,7 +176,7 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     description: "Conscientização sobre hipertensão, infarto e hábitos saudáveis.",
     color: "#FEE2E2",
     recommendedLectures: ["Prevenção de Doenças Cardiovasculares", "Estresse e Saúde do Coração", "Hipertensão e Cuidados Diários"],
-    recommendedActionCombo: "Palestra + Circuito Cardiovascular (Pressão + Glicemia in loco)",
+    recommendedActionCombo: "Circuito Cardiovascular (Pressão + Glicemia in loco)",
     recommendedActionDescription: "Triagem preventiva rápida no dia do evento para rastreio de hipertensão e diabetes."
   },
   {
@@ -187,7 +187,7 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     freeMaterialUrl: "https://setembroamarelorequesst.bitrix24.site/",
     freeMaterialLabel: "Material Setembro Amarelo",
     recommendedLectures: ["Saúde Mental no Trabalho", "Valorização da Vida e Bem-EStar", "Inteligência Emocional e Resiliência"],
-    recommendedActionCombo: "Palestra + Sessão de Quick Massage & Dinâmica de Descompressão",
+    recommendedActionCombo: "Sessão de Quick Massage & Dinâmica de Descompressão",
     recommendedActionDescription: "Ação de acolhimento físico e psicoemocional com massagem expressa na empresa."
   },
   {
@@ -196,7 +196,7 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     description: "Combate e prevenção precoce ao câncer de mama.",
     color: "#FCE7F3",
     recommendedLectures: ["Prevenção ao Câncer de Mama e Colo de Útero", "Autocuidado e Diagnóstico Precoce", "Saúde Integral da Mulher"],
-    recommendedActionCombo: "Palestra + Desconto em Folha para Check-up Feminino ou Ambulatório Móvel",
+    recommendedActionCombo: "Desconto em Folha para Check-up Feminino ou Ambulatório Móvel",
     recommendedActionDescription: "Vouchers para exames preventivos ou coleta presencial na sede da empresa."
   },
   {
@@ -205,7 +205,7 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     description: "Saúde do Homem e combate ao câncer de próstata.",
     color: "#DBEAFE",
     recommendedLectures: ["Saúde do Homem e Prevenção ao Câncer de Próstata", "Cuidado Integral Masculino", "Prevenção e Estilo de Vida"],
-    recommendedActionCombo: "Palestra + Coleta de Exame de PSA in loco ou Desconto em Folha",
+    recommendedActionCombo: "Coleta de Exame de PSA in loco ou Desconto em Folha",
     recommendedActionDescription: "Exame de sangue preventivo para próstata (PSA Total) realizado na empresa ou em clínica credenciada."
   },
   {
@@ -214,7 +214,7 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     description: "Mobilização nacional na prevenção do HIV/Aids e outras ISTs.",
     color: "#FEE2E2",
     recommendedLectures: ["ISTs e Prevenção ao HIV/Aids", "Vacinação do Adulto", "Conscientização e Solidariedade"],
-    recommendedActionCombo: "Palestra + Distribuição de Kits Preventivos e Testes Rápidos",
+    recommendedActionCombo: "Distribuição de Kits Preventivos e Testes Rápidos",
     recommendedActionDescription: "Ação educativa de conscientização com sigilo absoluto e orientações práticas de saúde."
   }
 ];

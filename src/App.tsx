@@ -413,17 +413,8 @@ export default function App() {
                       {cal.description}
                     </p>
 
-                    {cal.recommendedActionCombo && (
-                      <div className="mt-2 pt-1.5 border-t border-brand-dark/10">
-                        <span className="text-[9px] font-bold text-emerald-800 flex items-center gap-1">
-                          <Activity className="h-2.5 w-2.5 text-emerald-600 shrink-0" />
-                          <span className="truncate">{cal.recommendedActionCombo}</span>
-                        </span>
-                      </div>
-                    )}
-
-                    <div className="mt-3">
-                      {cal.freeMaterialUrl ? (
+                    {cal.freeMaterialUrl && (
+                      <div className="mt-3">
                         <a
                           href={cal.freeMaterialUrl}
                           target="_blank"
@@ -434,12 +425,8 @@ export default function App() {
                           <span>Acessar Material</span>
                           <ExternalLink className="h-2.5 w-2.5 opacity-80" />
                         </a>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[9px] font-semibold text-gray-400 bg-white/60 border border-gray-200/80">
-                          <span>Em breve</span>
-                        </span>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               );
@@ -756,84 +743,58 @@ export default function App() {
           </div>
 
           {/* Combined Proposal Summary Box */}
-          <div className="bg-slate-50 border-2 border-dashed border-brand-dark/15 rounded-2xl p-6 flex flex-col lg:flex-row justify-between items-center gap-6">
-            <div className="space-y-1 text-center lg:text-left">
-              <h4 className="text-sm font-extrabold text-brand-dark">Proposta Sob Medida • Serviços Reque Saúde 360°</h4>
-              <p className="text-[11px] text-gray-500">
-                Selecione os serviços adicionais desejados para gerar uma cotação personalizada para a sua empresa.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
-              {selectedServices.length > 0 ? (
-                <>
-                  <button
-                    onClick={() => setSelectedServices([])}
-                    className="px-4 py-3 rounded-xl border border-gray-300 text-xs font-bold text-gray-500 hover:bg-slate-100 cursor-pointer text-center"
-                  >
-                    Limpar Seleção
-                  </button>
-                  <button
-                    onClick={() => {
-                      openProposalModal(`Serviços Adicionais Selecionados: ${selectedServices.join(", ")}`);
-                    }}
-                    className="flex-grow bg-brand-orange hover:bg-brand-orange-hover text-white px-6 py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
-                  >
-                    Solicitar Orçamento ({selectedServices.length})
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                </>
-              ) : (
-                <button
-                  onClick={() => openProposalModal("Serviços Adicionais Gerais")}
-                  className="w-full bg-brand-blue hover:bg-brand-dark text-white px-6 py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider shadow-sm cursor-pointer text-center"
-                >
-                  Falar com um Consultor de SST
-                </button>
-              )}
-            </div>
-
-            {/* Aviso Discreto: Plataforma EAD & Treinamentos das NRs */}
-            <div className="pt-6 border-t border-gray-200">
-              <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-slate-200/70 text-slate-700 shrink-0">
-                    <Award className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <h4 className="text-xs sm:text-sm font-extrabold text-brand-dark">
-                        Treinamentos das NRs &amp; Plataforma EAD
-                      </h4>
-                      <span className="px-2 py-0.5 bg-slate-200/80 text-slate-700 rounded text-[9px] font-bold">
-                        Cursos Homologados
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-gray-500 mt-0.5 max-w-xl leading-relaxed">
-                      Sua empresa também precisa de treinamentos normativos? A Reque SST disponibiliza plataforma EAD e turmas in-company para capacitação e reciclagem em todas as NRs.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
-                  <a
-                    href="https://requesst.formasegedu.com.br/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-gray-300 rounded-xl text-[11px] font-bold transition-all"
-                  >
-                    <span>Acessar Plataforma EAD</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => openProposalModal("Treinamentos das NRs (Presencial / EAD)")}
-                    className="inline-flex items-center gap-1 px-3 py-2 bg-slate-800 hover:bg-brand-dark text-white rounded-xl text-[11px] font-bold transition-all cursor-pointer"
-                  >
-                    <span>Cotar Turma</span>
-                    <ArrowRight className="h-3 w-3" />
-                  </button>
-                </div>
+          <div className="bg-slate-50 border-2 border-dashed border-brand-dark/15 rounded-2xl p-6 flex flex-col justify-between items-center gap-6">
+            <div className="flex flex-col lg:flex-row justify-between items-center gap-6 w-full">
+              <div className="space-y-1 text-center lg:text-left">
+                <h4 className="text-sm font-extrabold text-brand-dark">Proposta Sob Medida • Serviços Reque Saúde 360°</h4>
+                <p className="text-[11px] text-gray-500">
+                  Selecione os serviços adicionais desejados para gerar uma cotação personalizada para a sua empresa.
+                </p>
               </div>
+              <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+                {selectedServices.length > 0 ? (
+                  <>
+                    <button
+                      onClick={() => setSelectedServices([])}
+                      className="px-4 py-3 rounded-xl border border-gray-300 text-xs font-bold text-gray-500 hover:bg-slate-100 cursor-pointer text-center"
+                    >
+                      Limpar Seleção
+                    </button>
+                    <button
+                      onClick={() => {
+                        openProposalModal(`Serviços Adicionais Selecionados: ${selectedServices.join(", ")}`);
+                      }}
+                      className="flex-grow bg-brand-orange hover:bg-brand-orange-hover text-white px-6 py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95 whitespace-nowrap"
+                    >
+                      Solicitar Orçamento ({selectedServices.length})
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    onClick={() => openProposalModal("Serviços Adicionais Gerais")}
+                    className="w-full bg-brand-blue hover:bg-brand-dark text-white px-6 py-3 rounded-xl text-xs font-extrabold uppercase tracking-wider shadow-sm cursor-pointer text-center whitespace-nowrap"
+                  >
+                    Falar com um Consultor de SST
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Link Discreto: Plataforma EAD & Treinamentos das NRs */}
+            <div className="pt-5 mt-2 border-t border-brand-dark/10 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-3 text-center sm:text-left w-full">
+              <p className="text-[11px] text-gray-500 font-medium">
+                Precisa de Treinamentos Normativos (NRs)? Acesse nossa plataforma EAD homologada.
+              </p>
+              <a
+                href="https://requesst.formasegedu.com.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-blue hover:text-brand-dark transition-colors"
+              >
+                <span>Acessar Plataforma EAD</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
             </div>
           </div>
         </section>
