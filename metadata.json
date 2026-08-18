@@ -1,0 +1,6 @@
+{
+  "name": "Calendário Anual de Saúde e Palestras",
+  "description": "Plataforma e catálogo para agendamento do Calendário Anual de Saúde e Palestras Corporativas da Reque SST.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

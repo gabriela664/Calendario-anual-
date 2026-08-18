@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-brand-dark: #190C59;
+  --color-brand-blue: #1A067C;
+  --color-brand-orange: #EC9D23;
+  --color-brand-orange-hover: #D78A16;
+}
+
+/* Custom smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #190C59;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1A067C;
+}
+
+/* Geometric Balance Custom Utility Classes */
+@utility bg-grid-dots {
+  background-image: radial-gradient(rgba(25, 12, 89, 0.08) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+@utility bg-grid-lines {
+  background-image: linear-gradient(to right, rgba(25, 12, 89, 0.03) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(25, 12, 89, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@utility bg-grid-dots-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+@utility shadow-geometric {
+  box-shadow: 4px 4px 0px 0px rgba(25, 12, 89, 0.95);
+}
+
+@utility shadow-geometric-orange {
+  box-shadow: 4px 4px 0px 0px rgba(236, 157, 35, 1);
+}
+
+@utility shadow-geometric-sm {
+  box-shadow: 2px 2px 0px 0px rgba(25, 12, 89, 0.9);
+}
+
+@utility shadow-geometric-lg {
+  box-shadow: 8px 8px 0px 0px rgba(25, 12, 89, 0.95);
+}
+
+@utility border-geometric {
+  border: 1px solid rgba(25, 12, 89, 0.15);
+}
+
