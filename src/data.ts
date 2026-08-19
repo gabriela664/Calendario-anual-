@@ -128,7 +128,14 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     color: "#E2E8F0",
     freeMaterialUrl: "https://janeirobranco.bitrix24.site/",
     freeMaterialLabel: "Material Gratuito Oficial Janeiro Branco",
-    recommendedLectures: ["Saúde Mental no Trabalho", "Riscos Psicossociais (NR-01)", "Gestão do Estresse"],
+    recommendedLectures: [
+      "Cuidados com a Saúde Mental",
+      "Treinamento Segurança Psicológica no Trabalho",
+      "Palestra/Treinamento NR1 - Os riscos e estratégias possíveis",
+      "Plantão de Acolhimento Psicológico",
+      "Treinamento Inteligência Emocional",
+      "Workshop Vida em Equilíbrio Planejamento Pessoal e Profissional"
+    ],
     recommendedActionCombo: "Sessão de massagem",
     recommendedActionDescription: "Massagem relaxante para alívio do estresse e descompressão da equipe."
   },
@@ -137,7 +144,12 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     campaign: "Saúde da Mulher",
     description: "Prevenção e conscientização sobre a saúde integral feminina.",
     color: "#FCE7F3",
-    recommendedLectures: ["Saúde Integral Feminina e Prevenção", "Prevenção de Câncer e Autocuidado", "Nutrição e Bem-estar da Mulher"],
+    recommendedLectures: [
+      "Março – Empoderamento feminino",
+      "Saúde Integral Feminina e Prevenção",
+      "Prevenção de Câncer e Autocuidado",
+      "Nutrição e Bem-estar da Mulher"
+    ],
     recommendedActionCombo: "Ação de Bem-Estar e Cuidados",
     recommendedActionDescription: "Incentivo ao autocuidado e exames preventivos para a saúde da mulher."
   },
@@ -146,7 +158,14 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     campaign: "Abril Verde",
     description: "Segurança e Saúde no Trabalho - Prevenção de acidentes.",
     color: "#DCFCE7",
-    recommendedLectures: ["Cultura de Segurança", "Prevenção de Acidentes", "Uso Correto de EPIs", "Percepção de Riscos"],
+    recommendedLectures: [
+      "Palestra Comportamento Seguro",
+      "Palestra/Treinamento NR1 - Os riscos e estratégias possíveis",
+      "Cultura de Segurança",
+      "Prevenção de Acidentes",
+      "Uso Correto de EPIs",
+      "Percepção de Riscos"
+    ],
     recommendedActionCombo: "Blitz Ergonômica & Aferição de Pressão in loco",
     recommendedActionDescription: "Triagem física no local e orientação prática postural nos postos de trabalho."
   },
@@ -155,7 +174,13 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     campaign: "Hábitos Saudáveis",
     description: "Promoção de alimentação balanceada, hidratação e combate ao sedentarismo.",
     color: "#FEF9C3",
-    recommendedLectures: ["Qualidade de Vida e Nutrição", "Ginástica Laboral", "Postura Correta", "Hidratação e Energia no Trabalho"],
+    recommendedLectures: [
+      "Workshop Vida em Equilíbrio Planejamento Pessoal e Profissional",
+      "Qualidade de Vida e Nutrição",
+      "Ginástica Laboral",
+      "Postura Correta",
+      "Hidratação e Energia no Trabalho"
+    ],
     recommendedActionCombo: "Avaliação de Bioimpedância Corporal in loco",
     recommendedActionDescription: "Mapeamento presencial de percentual de gordura, massa magra e índice metabólico."
   },
@@ -166,7 +191,12 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     color: "#F3E8FF",
     freeMaterialUrl: "https://vencerocancer.org.br/publicacao/cartilha-vacina-hpv/",
     freeMaterialLabel: "Cartilha Vacina HPV",
-    recommendedLectures: ["ISTs (Infecções Sexualmente Transmissíveis)", "Vacinação do Adulto", "Hepatites Virais", "Prevenção do HPV"],
+    recommendedLectures: [
+      "ISTs (Infecções Sexualmente Transmissíveis)",
+      "Vacinação do Adulto",
+      "Hepatites Virais",
+      "Prevenção do HPV"
+    ],
     recommendedActionCombo: "Vouchers para Vacinação / Triagem Preventiva",
     recommendedActionDescription: "Acesso facilitado com desconto a imunizantes do adulto e testes com total sigilo."
   },
@@ -175,7 +205,11 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     campaign: "Saúde Cardiovascular",
     description: "Conscientização sobre hipertensão, infarto e hábitos saudáveis.",
     color: "#FEE2E2",
-    recommendedLectures: ["Prevenção de Doenças Cardiovasculares", "Estresse e Saúde do Coração", "Hipertensão e Cuidados Diários"],
+    recommendedLectures: [
+      "Prevenção de Doenças Cardiovasculares",
+      "Estresse e Saúde do Coração",
+      "Hipertensão e Cuidados Diários"
+    ],
     recommendedActionCombo: "Circuito Cardiovascular (Pressão + Glicemia in loco)",
     recommendedActionDescription: "Triagem preventiva rápida no dia do evento para rastreio de hipertensão e diabetes."
   },
@@ -186,16 +220,27 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     color: "#FEF08A",
     freeMaterialUrl: "https://setembroamarelorequesst.bitrix24.site/",
     freeMaterialLabel: "Material Setembro Amarelo",
-    recommendedLectures: ["Saúde Mental no Trabalho", "Valorização da Vida e Bem-EStar", "Inteligência Emocional e Resiliência"],
-    recommendedActionCombo: "Sessão de Quick Massage & Dinâmica de Descompressão",
-    recommendedActionDescription: "Ação de acolhimento físico e psicoemocional com massagem expressa na empresa."
+    recommendedLectures: [
+      "Setembro Amarelo – Valorização da Vida",
+      "Cuidados com a Saúde Mental",
+      "Treinamento Inteligência Emocional",
+      "Plantão de Acolhimento Psicológico",
+      "Treinamento Segurança Psicológica no Trabalho"
+    ],
+    recommendedActionCombo: "Sessão de massagem & Dinâmica de Descompressão",
+    recommendedActionDescription: "Ação de acolhimento físico e psicoemocional com massagem na empresa."
   },
   {
     month: "Outubro",
     campaign: "Outubro Rosa",
     description: "Combate e prevenção precoce ao câncer de mama.",
     color: "#FCE7F3",
-    recommendedLectures: ["Prevenção ao Câncer de Mama e Colo de Útero", "Autocuidado e Diagnóstico Precoce", "Saúde Integral da Mulher"],
+    recommendedLectures: [
+      "Outubro Rosa – Autocuidado feminino",
+      "Prevenção ao Câncer de Mama e Colo de Útero",
+      "Autocuidado e Diagnóstico Precoce",
+      "Saúde Integral da Mulher"
+    ],
     recommendedActionCombo: "Desconto em Folha para Check-up Feminino ou Ambulatório Móvel",
     recommendedActionDescription: "Vouchers para exames preventivos ou coleta presencial na sede da empresa."
   },
@@ -204,7 +249,12 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     campaign: "Novembro Azul",
     description: "Saúde do Homem e combate ao câncer de próstata.",
     color: "#DBEAFE",
-    recommendedLectures: ["Saúde do Homem e Prevenção ao Câncer de Próstata", "Cuidado Integral Masculino", "Prevenção e Estilo de Vida"],
+    recommendedLectures: [
+      "Novembro Azul – Autocuidado masculino",
+      "Saúde do Homem e Prevenção ao Câncer de Próstata",
+      "Cuidado Integral Masculino",
+      "Prevenção e Estilo de Vida"
+    ],
     recommendedActionCombo: "Coleta de Exame de PSA in loco ou Desconto em Folha",
     recommendedActionDescription: "Exame de sangue preventivo para próstata (PSA Total) realizado na empresa ou em clínica credenciada."
   },
@@ -213,7 +263,12 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     campaign: "Dezembro Vermelho",
     description: "Mobilização nacional na prevenção do HIV/Aids e outras ISTs.",
     color: "#FEE2E2",
-    recommendedLectures: ["ISTs e Prevenção ao HIV/Aids", "Vacinação do Adulto", "Conscientização e Solidariedade"],
+    recommendedLectures: [
+      "Palestra/Treinamento tema Diversidade e Inclusão",
+      "ISTs e Prevenção ao HIV/Aids",
+      "Vacinação do Adulto",
+      "Conscientização e Solidariedade"
+    ],
     recommendedActionCombo: "Distribuição de Kits Preventivos e Testes Rápidos",
     recommendedActionDescription: "Ação educativa de conscientização com sigilo absoluto e orientações práticas de saúde."
   }
@@ -246,7 +301,7 @@ export const HEALTH_ACTIONS: HealthAction[] = [
   },
   {
     title: "Ações de massagem relaxante",
-    description: "Sessões de Quick Massage e massagem relaxante na empresa para alívio de tensões musculares, estresse e descompressão."
+    description: "Sessões de massagem na empresa para alívio de tensões musculares, estresse e descompressão."
   }
 ];
 
@@ -418,6 +473,68 @@ export const PROGRAM_ITEMS: ProgramItem[] = [
 
 export const YEAR_ROUND_LECTURES: LectureCategory[] = [
   {
+    id: "lideranca-comportamento",
+    category: "Liderança e Comportamento",
+    description: "Desenvolvimento de lideranças, inteligência emocional e relações saudáveis no trabalho.",
+    items: [
+      "Treinamento para Lideranças",
+      "Treinamento Segurança Psicológica no Trabalho",
+      "Treinamento Inteligência Emocional",
+      "Palestra/Treinamento Assédio",
+      "Diálogo Equipe Intergeracional",
+      "Palestra/Treinamento tema Diversidade e Inclusão",
+      "Workshop Vida em Equilíbrio Planejamento Pessoal e Profissional"
+    ],
+    recommendedAction: "Dinâmica de Integração e Roda de Conversa com Especialista"
+  },
+  {
+    id: "saude-mental",
+    category: "Saúde Mental e Emocional",
+    description: "Acolhimento psicossocial, gestão de estresse e suporte contínuo às equipes.",
+    items: [
+      "Cuidados com a Saúde Mental",
+      "Plantão de Acolhimento Psicológico",
+      "Setembro Amarelo – Valorização da Vida"
+    ],
+    recommendedAction: "Sessão de massagem & Dinâmica de Descompressão"
+  },
+  {
+    id: "seguranca-trabalho",
+    category: "Segurança e Comportamento Seguro",
+    description: "Conscientização sobre cultura preventiva, NR1, EPIs e redução de acidentes.",
+    items: [
+      "Palestra Comportamento Seguro",
+      "Palestra/Treinamento NR1 - Os riscos e estratégias possíveis",
+      "Cultura de Segurança",
+      "Prevenção de Acidentes",
+      "Uso Correto de EPIs"
+    ],
+    recommendedAction: "Aferição de Pressão & Teste de Glicemia in loco"
+  },
+  {
+    id: "campanhas-autocuidado",
+    category: "Campanhas e Autocuidado",
+    description: "Palestras temáticas de conscientização para datas oficiais e saúde integral.",
+    items: [
+      "Março – Empoderamento feminino",
+      "Outubro Rosa – Autocuidado feminino",
+      "Novembro Azul – Autocuidado masculino"
+    ],
+    recommendedAction: "Vouchers de Check-up Preventivo e Ações de Bem-Estar"
+  },
+  {
+    id: "ergonomia",
+    category: "Ergonomia",
+    description: "Orientações de postura, prevenção de sobrecarga e adaptação ergonômica presencial e home office.",
+    items: [
+      "Ergonomia no Trabalho",
+      "Postura Correta",
+      "Ginástica Laboral",
+      "Ergonomia no Home Office"
+    ],
+    recommendedAction: "Blitz Postural nos Postos de Trabalho & Ginástica Laboral"
+  },
+  {
     id: "saude-preventiva",
     category: "Saúde Preventiva",
     description: "Orientações fundamentais para imunização e combate a infecções.",
@@ -436,40 +553,6 @@ export const YEAR_ROUND_LECTURES: LectureCategory[] = [
       "Noções de Primeiros Socorros"
     ],
     recommendedAction: "Simulação Prática com Boneco de RCP e Primeiros Socorros"
-  },
-  {
-    id: "seguranca-trabalho",
-    category: "Segurança do Trabalho",
-    description: "Conscientização sobre cultura preventiva, EPIs e redução de acidentes no ambiente de trabalho.",
-    items: [
-      "Uso Correto de EPIs",
-      "Percepção de Riscos",
-      "Cultura de Segurança",
-      "Prevenção de Acidentes"
-    ],
-    recommendedAction: "Aferição de Pressão & Teste de Glicemia in loco"
-  },
-  {
-    id: "ergonomia",
-    category: "Ergonomia",
-    description: "Orientações de postura, prevenção de sobrecarga e adaptação ergonômica presencial e home office.",
-    items: [
-      "Ergonomia no Trabalho",
-      "Postura Correta",
-      "Ginástica Laboral",
-      "Ergonomia no Home Office"
-    ],
-    recommendedAction: "Blitz Postural nos Postos de Trabalho & Ginástica Laboral"
-  },
-  {
-    id: "saude-mental",
-    category: "Saúde Mental",
-    description: "Acolhimento psicossocial e gestão de riscos psicossociais no trabalho.",
-    items: [
-      "Saúde Mental no Trabalho",
-      "Riscos Psicossociais (NR-01)"
-    ],
-    recommendedAction: "Sessão de Quick Massage & Dinâmica de Descompressão"
   }
 ];
 

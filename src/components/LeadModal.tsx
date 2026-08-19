@@ -408,7 +408,7 @@ export default function LeadModal({ isOpen, onClose, defaultInterest = "" }: Lea
                         }`}
                       >
                         <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[9px]">1</span>
-                        <span className="hidden sm:inline">Parte 1: Tema</span>
+                        <span className="hidden sm:inline">Tema da Palestra</span>
                         <span className="sm:hidden">1. Tema</span>
                       </button>
 
@@ -417,6 +417,7 @@ export default function LeadModal({ isOpen, onClose, defaultInterest = "" }: Lea
                         type="button"
                         onClick={() => {
                           if (selectedThemeId === "outro" && !customThemeText.trim()) {
+                            setCurrentStep(1);
                             setErrors((prev) => ({ ...prev, customTheme: "Digite o tema antes de avançar." }));
                             return;
                           }
@@ -431,7 +432,7 @@ export default function LeadModal({ isOpen, onClose, defaultInterest = "" }: Lea
                         }`}
                       >
                         <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[9px]">2</span>
-                        <span className="hidden sm:inline">Parte 2: Ações</span>
+                        <span className="hidden sm:inline">Ações In Loco</span>
                         <span className="sm:hidden">2. Ações</span>
                       </button>
 
@@ -453,14 +454,14 @@ export default function LeadModal({ isOpen, onClose, defaultInterest = "" }: Lea
                         }`}
                       >
                         <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[9px]">3</span>
-                        <span className="hidden sm:inline">Parte 3: Seus Dados</span>
+                        <span className="hidden sm:inline">Seus Dados</span>
                         <span className="sm:hidden">3. Dados</span>
                       </button>
                     </div>
                   </div>
 
                   {/* ========================================================================= */}
-                  {/* PARTE 1: ESCOLHA O TEMA DA PALESTRA */}
+                  {/* ETAPA 1: ESCOLHA O TEMA DA PALESTRA */}
                   {/* ========================================================================= */}
                   {currentStep === 1 && (
                     <motion.div
@@ -470,62 +471,10 @@ export default function LeadModal({ isOpen, onClose, defaultInterest = "" }: Lea
                       exit={{ opacity: 0, x: 10 }}
                       className="space-y-4"
                     >
-                      <div>
-                        <h3 className="text-xl sm:text-2xl font-black text-brand-dark leading-tight" id="modal-title-step1">
-                          {activeCampaignObj
-                            ? `Temas recomendados para ${activeCampaignObj.campaign}`
-                            : "Qual tema de palestra você deseja?"}
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-lg sm:text-xl font-extrabold text-brand-dark leading-tight" id="modal-title-step1">
+                          Selecione o tema da palestra
                         </h3>
-
-                        <p className="mt-1 text-xs text-gray-500 leading-relaxed">
-                          {activeCampaignObj
-                            ? `Selecione a palestra para a campanha de ${activeCampaignObj.month} (${activeCampaignObj.description}) ou marque outro tema personalizado:`
-                            : "Selecione um dos temas abaixo ou marque a opção 'Outro tema personalizado' para digitar o assunto específico."}
-                        </p>
-                      </div>
-
-                      {/* Seletor rápido de campanhas / Ver todos */}
-                      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-[10px] scrollbar-none">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setActiveCampaignFilter(null);
-                            setActiveCategoryFilter(null);
-                            setShowAllThemesView(true);
-                          }}
-                          className={`px-2.5 py-1 rounded-lg font-bold shrink-0 transition-all cursor-pointer ${
-                            !activeCampaignFilter && !activeCategoryFilter
-                              ? "bg-brand-dark text-white shadow-2xs"
-                              : "bg-slate-100 text-gray-600 hover:bg-slate-200"
-                          }`}
-                        >
-                          Ver Todos os Temas ({ALL_LECTURE_THEMES.length - 1})
-                        </button>
-
-                        {CALENDAR_CAMPAIGNS.map((c) => {
-                          const isActive = activeCampaignFilter === c.campaign;
-                          return (
-                            <button
-                              key={c.campaign}
-                              type="button"
-                              onClick={() => {
-                                setActiveCampaignFilter(c.campaign);
-                                setActiveCategoryFilter(null);
-                                setShowAllThemesView(false);
-                                // Preselect first theme of this campaign
-                                const first = ALL_LECTURE_THEMES.find((t) => t.campaignName === c.campaign);
-                                if (first) setSelectedThemeId(first.id);
-                              }}
-                              className={`px-2.5 py-1 rounded-lg font-bold shrink-0 transition-all cursor-pointer flex items-center gap-1 ${
-                                isActive
-                                  ? "bg-brand-blue text-white shadow-2xs"
-                                  : "bg-slate-100 text-gray-600 hover:bg-slate-200"
-                              }`}
-                            >
-                              <span>{c.month}: {c.campaign}</span>
-                            </button>
-                          );
-                        })}
                       </div>
 
                       {/* Search theme input */}
@@ -535,13 +484,13 @@ export default function LeadModal({ isOpen, onClose, defaultInterest = "" }: Lea
                           type="text"
                           value={themeSearch}
                           onChange={(e) => setThemeSearch(e.target.value)}
-                          placeholder="Buscar tema por palavra-chave (ex: Saúde Mental, Ergonomia, Acidentes...)"
+                          placeholder="Buscar tema por palavra-chave..."
                           className="w-full pl-9 pr-4 py-2 rounded-xl border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-brand-blue bg-slate-50 focus:bg-white transition-all"
                         />
                       </div>
 
                       {/* Grid de Temas Selecionáveis */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[260px] overflow-y-auto pr-1">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[280px] overflow-y-auto pr-1">
                         {filteredThemes.map((theme) => {
                           const isSelected = selectedThemeId === theme.id;
                           return (
@@ -616,7 +565,7 @@ export default function LeadModal({ isOpen, onClose, defaultInterest = "" }: Lea
                           onClick={handleAdvanceFromStep1}
                           className="w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-orange hover:bg-brand-orange-hover text-white text-xs font-black shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
                         >
-                          <span>Avançar para Ações Desejadas (Parte 2)</span>
+                          <span>Avançar para Ações Desejadas</span>
                           <ArrowRight className="h-3.5 w-3.5" />
                         </button>
                       </div>
@@ -624,7 +573,7 @@ export default function LeadModal({ isOpen, onClose, defaultInterest = "" }: Lea
                   )}
 
                   {/* ========================================================================= */}
-                  {/* PARTE 2: ESCOLHA AS AÇÕES DESEJADAS (AÇÕES DE SAÚDE IN LOCO) */}
+                  {/* ETAPA 2: ESCOLHA AS AÇÕES DESEJADAS (AÇÕES DE SAÚDE IN LOCO) */}
                   {/* ========================================================================= */}
                   {currentStep === 2 && (
                     <motion.div
@@ -635,21 +584,16 @@ export default function LeadModal({ isOpen, onClose, defaultInterest = "" }: Lea
                       className="space-y-5"
                     >
                       <div>
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-black text-emerald-800 uppercase tracking-wider">
-                            <Activity className="h-3 w-3" />
-                            Parte 2 de 3 • Escolha as Ações Desejadas
-                          </span>
-                          <span className="inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-800 uppercase tracking-wider">
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="text-xl sm:text-2xl font-black text-brand-dark leading-tight" id="modal-title-step2">
+                            Deseja incluir Ações de Saúde In Loco?
+                          </h3>
+                          <span className="inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-extrabold text-amber-800 uppercase tracking-wider shrink-0">
                             Opcional
                           </span>
                         </div>
 
-                        <h3 className="mt-2 text-xl sm:text-2xl font-black text-brand-dark leading-tight" id="modal-title-step2">
-                          Deseja incluir Ações de Saúde In Loco?
-                        </h3>
-
-                        {/* Tema Selecionado na Parte 1 */}
+                        {/* Tema Selecionado */}
                         <div className="mt-2.5 p-3 rounded-xl bg-blue-50/80 border border-brand-blue/20 flex items-center justify-between gap-2.5 text-xs text-brand-dark">
                           <div className="flex items-center gap-2 min-w-0 flex-1">
                             <div className="p-1 bg-brand-blue text-white rounded-md shrink-0">
@@ -657,7 +601,7 @@ export default function LeadModal({ isOpen, onClose, defaultInterest = "" }: Lea
                             </div>
                             <div className="min-w-0">
                               <span className="text-[9px] font-bold text-brand-blue uppercase tracking-wider block">
-                                Tema Selecionado (Parte 1):
+                                Tema Selecionado:
                               </span>
                               <strong className="text-xs text-brand-dark truncate block">
                                 {getSelectedThemeTitle()}
@@ -690,10 +634,6 @@ export default function LeadModal({ isOpen, onClose, defaultInterest = "" }: Lea
                             </div>
                           </div>
                         )}
-
-                        <p className="mt-2 text-xs text-gray-500 leading-relaxed">
-                          Selecione abaixo as ações presenciais (massagem, aferições, ambulatório móvel ou cupons) para o dia do evento, ou avance direto sem serviços adicionais.
-                        </p>
                       </div>
 
                       {/* Grid de Cards Selecionáveis das Ações de Saúde In Loco */}
@@ -758,7 +698,7 @@ export default function LeadModal({ isOpen, onClose, defaultInterest = "" }: Lea
                           className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-50 text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1"
                         >
                           <ArrowLeft className="h-3.5 w-3.5" />
-                          <span>Voltar para Temas (Parte 1)</span>
+                          <span>Voltar para Temas</span>
                         </button>
 
                         <button
@@ -766,7 +706,7 @@ export default function LeadModal({ isOpen, onClose, defaultInterest = "" }: Lea
                           onClick={() => setCurrentStep(3)}
                           className="w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-orange hover:bg-brand-orange-hover text-white text-xs font-black shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
                         >
-                          <span>Avançar para Seus Dados (Parte 3)</span>
+                          <span>Avançar para Seus Dados</span>
                           <ArrowRight className="h-3.5 w-3.5" />
                         </button>
                       </div>
@@ -774,7 +714,7 @@ export default function LeadModal({ isOpen, onClose, defaultInterest = "" }: Lea
                   )}
 
                   {/* ========================================================================= */}
-                  {/* PARTE 3: SEUS DADOS & SOLICITAÇÃO OFICIAL */}
+                  {/* ETAPA 3: SEUS DADOS & SOLICITAÇÃO OFICIAL */}
                   {/* ========================================================================= */}
                   {currentStep === 3 && (
                     <motion.div
@@ -785,12 +725,7 @@ export default function LeadModal({ isOpen, onClose, defaultInterest = "" }: Lea
                       className="space-y-4"
                     >
                       <div>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 text-brand-orange px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider border border-brand-orange/20">
-                          <User className="h-3 w-3 text-brand-orange" />
-                          Parte 3 de 3 • Seus Dados
-                        </span>
-
-                        <h3 className="mt-2 text-xl sm:text-2xl font-black text-brand-dark" id="modal-title-step3">
+                        <h3 className="text-xl sm:text-2xl font-black text-brand-dark" id="modal-title-step3">
                           Solicite sua Proposta Comercial
                         </h3>
 
