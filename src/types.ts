@@ -79,6 +79,7 @@ export interface LeadFormData {
   phone: string;
   company: string;
   employeeCount: string;
+  actionDurationAndPeriods?: string;
   serviceInterest: string;
   message: string;
 }

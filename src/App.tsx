@@ -310,13 +310,8 @@ export default function App() {
           className="bg-white rounded-3xl border-2 border-brand-dark/15 shadow-geometric p-6 md:p-10"
         >
           <div className="max-w-4xl space-y-6">
-            <div className="inline-flex items-center gap-2 bg-blue-50 text-brand-blue px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest border border-brand-blue/15 shadow-geometric-sm">
-              <span className="w-2 h-2 rounded-full bg-brand-orange"></span>
-              Reque Saúde 360°
-            </div>
-            
             <h1 className="text-3xl md:text-5xl font-extrabold leading-tight tracking-tight text-brand-dark">
-              Calendário de <span className="text-brand-orange">Campanhas e Ações de Saúde</span> para sua Empresa
+              Calendário de <span className="text-brand-orange">Campanhas e Ações de Saúde</span>
             </h1>
 
             <p className="text-base md:text-lg text-gray-600 leading-relaxed max-w-3xl font-medium">
@@ -354,7 +349,7 @@ export default function App() {
             <span className="text-[10px] font-bold text-brand-orange uppercase tracking-widest block">Planejamento Estruturado</span>
             <h2 className="text-2xl md:text-3xl font-extrabold text-brand-dark mt-1">Cronograma de Campanhas Anuais</h2>
             <p className="text-xs md:text-sm text-gray-500 mt-1.5 leading-relaxed">
-              Mapeamento estratégico contínuo das principais datas de saúde da Organização Mundial da Saúde aplicados na rotina corporativa. Acompanhe o cronograma e baixe os materiais de apoio e cartilhas oficiais para divulgação interna do RH.
+              Selecione a campanha para conhecer mais sobre os temas, acessar os materiais de divulgação e conferir as ações que podem ser realizadas para seus colaboradores.
             </p>
           </div>
 
