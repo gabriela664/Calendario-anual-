@@ -152,13 +152,13 @@ export default function App() {
     {
       id: "cupom-desconto",
       title: "Cupom de Desconto para Exames",
-      description: "Distribuição de vouchers e cupons de desconto exclusivos para os colaboradores realizarem exames preventivos em clínicas parceiras.",
+      description: "Distribuição de vouchers e cupons de desconto exclusivos para os colaboradores realizarem exames de check-up.",
       badge: "Benefício Extra"
     },
     {
       id: "desconto-folha",
       title: "Exames com Desconto em Folha",
-      description: "Facilidade de adesão e coparticipação com a opção de desconto consignado direto em folha de pagamento.",
+      description: "Exames faturados pela empresa para desconto em folha de pagamento.",
       badge: "Faturamento Flexível"
     },
     {

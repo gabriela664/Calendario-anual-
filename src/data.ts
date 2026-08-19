@@ -277,11 +277,11 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
 export const HEALTH_ACTIONS: HealthAction[] = [
   {
     title: "Cupom de desconto para exames",
-    description: "Distribuição de vouchers e cupons com descontos exclusivos para colaboradores realizarem exames preventivos em clínicas parceiras."
+    description: "Distribuição de vouchers e cupons de desconto exclusivos para os colaboradores realizarem exames de check-up."
   },
   {
     title: "Exames com desconto em folha",
-    description: "Facilidade de adesão e coparticipação com a opção de desconto consignado direto em folha de pagamento."
+    description: "Exames faturados pela empresa para desconto em folha de pagamento."
   },
   {
     title: "Bioimpedância corporal",
