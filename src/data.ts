@@ -235,6 +235,8 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     campaign: "Outubro Rosa",
     description: "Combate e prevenção precoce ao câncer de mama.",
     color: "#FCE7F3",
+    freeMaterialUrl: "/blog/outubro-rosa-nas-empresas",
+    freeMaterialLabel: "Acessar Material & Artigo",
     recommendedLectures: [
       "Outubro Rosa – Autocuidado feminino",
       "Prevenção ao Câncer de Mama e Colo de Útero",

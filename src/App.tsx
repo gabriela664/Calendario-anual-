@@ -43,6 +43,7 @@ import {
 } from "./data";
 
 import LeadModal from "./components/LeadModal";
+import OutubroRosaBlog from "./components/OutubroRosaBlog";
 
 // Authentic Awareness Ribbon SVG component
 function AwarenessRibbon({
@@ -116,6 +117,17 @@ function getCampaignRibbon(month: string) {
 }
 
 export default function App() {
+  const [currentView, setCurrentView] = React.useState<"catalog" | "outubro-rosa">(() => {
+    if (typeof window !== "undefined") {
+      const path = window.location.pathname.toLowerCase();
+      const hash = window.location.hash.toLowerCase();
+      if (path.includes("outubro-rosa") || hash.includes("outubro-rosa")) {
+        return "outubro-rosa";
+      }
+    }
+    return "catalog";
+  });
+
   const [isModalOpen, setIsModalOpen] = React.useState(false);
   const [selectedInterestForModal, setSelectedInterestForModal] = React.useState("");
   const [activeFaqIndex, setActiveFaqIndex] = React.useState<number | null>(null);
@@ -133,6 +145,41 @@ export default function App() {
   const [expandedLectureCategories, setExpandedLectureCategories] = React.useState<string[]>([
     "saude-preventiva"
   ]);
+
+  React.useEffect(() => {
+    const handleUrlChange = () => {
+      const path = window.location.pathname.toLowerCase();
+      const hash = window.location.hash.toLowerCase();
+      if (path.includes("outubro-rosa") || hash.includes("outubro-rosa")) {
+        setCurrentView("outubro-rosa");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        setCurrentView("catalog");
+      }
+    };
+    window.addEventListener("popstate", handleUrlChange);
+    window.addEventListener("hashchange", handleUrlChange);
+    return () => {
+      window.removeEventListener("popstate", handleUrlChange);
+      window.removeEventListener("hashchange", handleUrlChange);
+    };
+  }, []);
+
+  const navigateToOutubroRosa = () => {
+    if (typeof window !== "undefined") {
+      window.history.pushState(null, "", "/blog/outubro-rosa-nas-empresas");
+    }
+    setCurrentView("outubro-rosa");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const navigateToCatalog = () => {
+    if (typeof window !== "undefined") {
+      window.history.pushState(null, "", "/");
+    }
+    setCurrentView("catalog");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const toggleLectureCategory = (catId: string) => {
     setExpandedLectureCategories((prev) =>
@@ -246,6 +293,22 @@ export default function App() {
       setActiveSection(id);
     }
   };
+
+  if (currentView === "outubro-rosa") {
+    return (
+      <>
+        <OutubroRosaBlog
+          onBackToCatalog={navigateToCatalog}
+          onRequestProposal={(topic) => openProposalModal(topic || "Outubro Rosa")}
+        />
+        <LeadModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          defaultInterest={selectedInterestForModal}
+        />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-gray-800 antialiased selection:bg-brand-orange selection:text-white bg-grid-lines flex flex-col justify-between" id="catalog-app-root">
@@ -410,16 +473,29 @@ export default function App() {
 
                     {cal.freeMaterialUrl && (
                       <div className="mt-3">
-                        <a
-                          href={cal.freeMaterialUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[10px] shadow-sm transition-all cursor-pointer font-bold ${getDownloadColor(cal.month)}`}
-                        >
-                          <Download className="h-3 w-3" />
-                          <span>Acessar Material</span>
-                          <ExternalLink className="h-2.5 w-2.5 opacity-80" />
-                        </a>
+                        {cal.month === "Outubro" || cal.freeMaterialUrl.startsWith("/") ? (
+                          <button
+                            type="button"
+                            onClick={navigateToOutubroRosa}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[10px] shadow-sm transition-all cursor-pointer font-bold ${getDownloadColor(cal.month)}`}
+                            id="calendar-access-outubro-rosa-btn"
+                          >
+                            <Download className="h-3 w-3" />
+                            <span>{cal.freeMaterialLabel || "Acessar Material"}</span>
+                            <ArrowRight className="h-2.5 w-2.5 opacity-80" />
+                          </button>
+                        ) : (
+                          <a
+                            href={cal.freeMaterialUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[10px] shadow-sm transition-all cursor-pointer font-bold ${getDownloadColor(cal.month)}`}
+                          >
+                            <Download className="h-3 w-3" />
+                            <span>{cal.freeMaterialLabel || "Acessar Material"}</span>
+                            <ExternalLink className="h-2.5 w-2.5 opacity-80" />
+                          </a>
+                        )}
                       </div>
                     )}
                   </div>
