@@ -127,7 +127,7 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     description: "Foco na Saúde Mental e Emocional no ambiente de trabalho.",
     color: "#E2E8F0",
     freeMaterialUrl: "https://janeirobranco.bitrix24.site/",
-    freeMaterialLabel: "Material Gratuito Oficial Janeiro Branco",
+    freeMaterialLabel: "Acessar Material",
     recommendedLectures: [
       "Cuidados com a Saúde Mental",
       "Treinamento Segurança Psicológica no Trabalho",
@@ -219,7 +219,7 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     description: "Valorização da vida e prevenção ativa ao suicídio.",
     color: "#FEF08A",
     freeMaterialUrl: "https://setembroamarelorequesst.bitrix24.site/",
-    freeMaterialLabel: "Material Setembro Amarelo",
+    freeMaterialLabel: "Acessar Material",
     recommendedLectures: [
       "Setembro Amarelo – Valorização da Vida",
       "Cuidados com a Saúde Mental",
@@ -236,7 +236,7 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     description: "Combate e prevenção precoce ao câncer de mama.",
     color: "#FCE7F3",
     freeMaterialUrl: "/blog/outubro-rosa-nas-empresas",
-    freeMaterialLabel: "Acessar Material & Artigo",
+    freeMaterialLabel: "Acessar Material",
     recommendedLectures: [
       "Outubro Rosa – Autocuidado feminino",
       "Prevenção ao Câncer de Mama e Colo de Útero",

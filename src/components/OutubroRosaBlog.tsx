@@ -148,13 +148,6 @@ export default function OutubroRosaBlog({
             <span className="hidden sm:inline">Voltar ao Catálogo de Saúde</span>
             <span className="sm:hidden">Voltar</span>
           </button>
-          
-          <div className="h-4 w-px bg-slate-200 hidden sm:block" />
-
-          <span className="text-xs font-black text-rose-950 tracking-tight hidden md:inline-flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-rose-600 animate-pulse" />
-            Reque SST • Blog & Editorial de Saúde Corporativa
-          </span>
         </div>
 
         <div className="flex items-center gap-2.5">
@@ -171,13 +164,6 @@ export default function OutubroRosaBlog({
                 Link copiado!
               </span>
             )}
-          </button>
-
-          <button
-            onClick={() => scrollToSection("formulario-contato")}
-            className="hidden sm:inline-flex text-xs font-bold text-rose-800 hover:text-rose-950 px-3 py-1.5 rounded-xl hover:bg-rose-50 transition-colors cursor-pointer"
-          >
-            Ir para o final
           </button>
         </div>
       </header>
@@ -218,8 +204,8 @@ export default function OutubroRosaBlog({
           <div className="pt-3">
             <div className="relative rounded-3xl overflow-hidden shadow-md border border-rose-100 bg-slate-900">
               <img
-                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1400&q=85"
-                alt="Profissional em ambiente corporativo de saúde e liderança"
+                src="https://reque.bitrix24.com.br/docs/pub/06bbeeb9908559e2154647dea12a9f4b/showFile?token=32amat824qkg"
+                alt="Outubro Rosa nas empresas"
                 className="w-full h-64 sm:h-80 md:h-[380px] object-cover object-center opacity-90"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
@@ -228,7 +214,7 @@ export default function OutubroRosaBlog({
                     Artigo & Metodologia
                   </span>
                   <p className="text-xs sm:text-sm font-medium text-slate-200 leading-snug">
-                    Por Reque SST • Especialistas em Gestão de Saúde Ocupacional e Campanhas Preventivas
+                    Por Reque SST
                   </p>
                 </div>
               </div>
@@ -260,9 +246,6 @@ export default function OutubroRosaBlog({
             {/* NOVO: INTRODUÇÃO BREVE E CONTEXTUALIZAÇÃO DO OUTUBRO ROSA */}
             <section id="o-que-e-outubro-rosa" className="space-y-6">
               <div className="space-y-2">
-                <span className="text-xs font-black text-rose-700 uppercase tracking-widest block">
-                  Contexto & Fundamentos
-                </span>
                 <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                   O que é o Outubro Rosa e por que levá-lo para as empresas?
                 </h2>
