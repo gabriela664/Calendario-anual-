@@ -218,7 +218,7 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     campaign: "Setembro Amarelo",
     description: "Valorização da vida e prevenção ativa ao suicídio.",
     color: "#FEF08A",
-    freeMaterialUrl: "https://setembroamarelorequesst.bitrix24.site/",
+    freeMaterialUrl: "/blog/setembro-amarelo-2026",
     freeMaterialLabel: "Acessar Material",
     recommendedLectures: [
       "Setembro Amarelo – Valorização da Vida",
@@ -251,6 +251,8 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     campaign: "Novembro Azul",
     description: "Saúde do Homem e combate ao câncer de próstata.",
     color: "#DBEAFE",
+    freeMaterialUrl: "/blog/novembro-azul-nas-empresas",
+    freeMaterialLabel: "Acessar Artigo",
     recommendedLectures: [
       "Novembro Azul – Autocuidado masculino",
       "Saúde do Homem e Prevenção ao Câncer de Próstata",

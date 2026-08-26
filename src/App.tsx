@@ -44,6 +44,8 @@ import {
 
 import LeadModal from "./components/LeadModal";
 import OutubroRosaBlog from "./components/OutubroRosaBlog";
+import SetembroAmareloBlog from "./components/SetembroAmareloBlog";
+import NovembroAzulBlog from "./components/NovembroAzulBlog";
 
 // Authentic Awareness Ribbon SVG component
 function AwarenessRibbon({
@@ -117,12 +119,18 @@ function getCampaignRibbon(month: string) {
 }
 
 export default function App() {
-  const [currentView, setCurrentView] = React.useState<"catalog" | "outubro-rosa">(() => {
+  const [currentView, setCurrentView] = React.useState<"catalog" | "outubro-rosa" | "setembro-amarelo" | "novembro-azul">(() => {
     if (typeof window !== "undefined") {
       const path = window.location.pathname.toLowerCase();
       const hash = window.location.hash.toLowerCase();
       if (path.includes("outubro-rosa") || hash.includes("outubro-rosa")) {
         return "outubro-rosa";
+      }
+      if (path.includes("setembro-amarelo") || hash.includes("setembro-amarelo")) {
+        return "setembro-amarelo";
+      }
+      if (path.includes("novembro-azul") || hash.includes("novembro-azul")) {
+        return "novembro-azul";
       }
     }
     return "catalog";
@@ -153,6 +161,12 @@ export default function App() {
       if (path.includes("outubro-rosa") || hash.includes("outubro-rosa")) {
         setCurrentView("outubro-rosa");
         window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (path.includes("setembro-amarelo") || hash.includes("setembro-amarelo")) {
+        setCurrentView("setembro-amarelo");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (path.includes("novembro-azul") || hash.includes("novembro-azul")) {
+        setCurrentView("novembro-azul");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
         setCurrentView("catalog");
       }
@@ -170,6 +184,22 @@ export default function App() {
       window.history.pushState(null, "", "/blog/outubro-rosa-nas-empresas");
     }
     setCurrentView("outubro-rosa");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const navigateToSetembroAmarelo = () => {
+    if (typeof window !== "undefined") {
+      window.history.pushState(null, "", "/blog/setembro-amarelo-2026");
+    }
+    setCurrentView("setembro-amarelo");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const navigateToNovembroAzul = () => {
+    if (typeof window !== "undefined") {
+      window.history.pushState(null, "", "/blog/novembro-azul-nas-empresas");
+    }
+    setCurrentView("novembro-azul");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -307,6 +337,22 @@ export default function App() {
           defaultInterest={selectedInterestForModal}
         />
       </>
+    );
+  }
+
+  if (currentView === "setembro-amarelo") {
+    return (
+      <SetembroAmareloBlog
+        onBackToCatalog={navigateToCatalog}
+      />
+    );
+  }
+
+  if (currentView === "novembro-azul") {
+    return (
+      <NovembroAzulBlog
+        onBackToCatalog={navigateToCatalog}
+      />
     );
   }
 
@@ -473,7 +519,7 @@ export default function App() {
 
                     {cal.freeMaterialUrl && (
                       <div className="mt-3">
-                        {cal.month === "Outubro" || cal.freeMaterialUrl.startsWith("/") ? (
+                        {cal.month === "Outubro" || cal.freeMaterialUrl.includes("outubro-rosa") ? (
                           <button
                             type="button"
                             onClick={navigateToOutubroRosa}
@@ -482,6 +528,28 @@ export default function App() {
                           >
                             <Download className="h-3 w-3" />
                             <span>{cal.freeMaterialLabel || "Acessar Material"}</span>
+                            <ArrowRight className="h-2.5 w-2.5 opacity-80" />
+                          </button>
+                        ) : cal.month === "Setembro" || cal.freeMaterialUrl.includes("setembro-amarelo") ? (
+                          <button
+                            type="button"
+                            onClick={navigateToSetembroAmarelo}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[10px] shadow-sm transition-all cursor-pointer font-bold ${getDownloadColor(cal.month)}`}
+                            id="calendar-access-setembro-amarelo-btn"
+                          >
+                            <Download className="h-3 w-3" />
+                            <span>{cal.freeMaterialLabel || "Acessar Material"}</span>
+                            <ArrowRight className="h-2.5 w-2.5 opacity-80" />
+                          </button>
+                        ) : cal.month === "Novembro" || cal.freeMaterialUrl.includes("novembro-azul") ? (
+                          <button
+                            type="button"
+                            onClick={navigateToNovembroAzul}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[10px] shadow-sm transition-all cursor-pointer font-bold ${getDownloadColor(cal.month)}`}
+                            id="calendar-access-novembro-azul-btn"
+                          >
+                            <Download className="h-3 w-3" />
+                            <span>{cal.freeMaterialLabel || "Acessar Artigo"}</span>
                             <ArrowRight className="h-2.5 w-2.5 opacity-80" />
                           </button>
                         ) : (
