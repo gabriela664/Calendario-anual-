@@ -1,0 +1,71 @@
+{
+  "entities": {
+    "Quote": {
+      "title": "Orçamento",
+      "description": "Solicitações de orçamento de palestras e ações de saúde corporativa",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Nome completo do solicitante"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "E-mail corporativo do solicitante"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Telefone ou WhatsApp para contato"
+        },
+        "company": {
+          "type": "string",
+          "description": "Nome da empresa"
+        },
+        "employeeCount": {
+          "type": "string",
+          "description": "Quantidade estimada de participantes/colaboradores"
+        },
+        "actionDurationAndPeriods": {
+          "type": "string",
+          "description": "Duração da ação e períodos/turnos"
+        },
+        "serviceInterest": {
+          "type": "string",
+          "description": "Tema da palestra escolhido"
+        },
+        "selectedComplementaryActions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ações presenciais/in loco selecionadas"
+        },
+        "message": {
+          "type": "string",
+          "description": "Observações ou previsão de data"
+        },
+        "targetEmail": {
+          "type": "string",
+          "description": "E-mail de destino da notificação comercial"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status da solicitação de orçamento"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data e hora do envio"
+        }
+      },
+      "required": ["name", "email", "phone", "company", "serviceInterest"]
+    }
+  },
+  "firestore": {
+    "/quotes/{quoteId}": {
+      "schema": "Quote",
+      "description": "Coleção de orçamentos e propostas comerciais solicitadas"
+    }
+  }
+}

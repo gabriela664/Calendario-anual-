@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { LeadFormData } from "../types";
 import { CALENDAR_CAMPAIGNS, YEAR_ROUND_LECTURES, HEALTH_ACTIONS } from "../data";
+import { saveQuoteToFirestore } from "../lib/firebase";
 
 interface LeadModalProps {
   isOpen: boolean;
@@ -268,20 +269,49 @@ export default function LeadModal({ isOpen, onClose, defaultInterest = "" }: Lea
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateStep3()) return;
 
     setIsSubmitting(true);
-    // Update serviceInterest with full summary
     const chosenTheme = getSelectedThemeTitle();
     setFormData((prev) => ({ ...prev, serviceInterest: chosenTheme }));
 
-    // Simulate API lead submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 1200);
+    const payload = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      phone: formData.phone.trim(),
+      company: formData.company.trim(),
+      employeeCount: formData.employeeCount.trim(),
+      actionDurationAndPeriods: formData.actionDurationAndPeriods?.trim() || "",
+      serviceInterest: chosenTheme,
+      selectedComplementaryActions,
+      message: formData.message?.trim() || "",
+      targetEmail: "gabriela@reque.com.br",
+      status: "new",
+      createdAt: new Date().toISOString(),
+    };
+
+    try {
+      // 1. Salvar no Banco de Dados Firestore
+      await saveQuoteToFirestore(payload);
+    } catch (dbErr) {
+      console.warn("Aviso ao salvar diretamente no Firestore pelo client:", dbErr);
+    }
+
+    try {
+      // 2. Disparar notificação para a API (envio de e-mail para gabriela@reque.com.br)
+      await fetch("/api/quotes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    } catch (apiErr) {
+      console.warn("Aviso ao disparar endpoint de notificação:", apiErr);
+    }
+
+    setIsSubmitting(false);
+    setIsSubmitted(true);
   };
 
   const getFullInterestSummary = () => {
