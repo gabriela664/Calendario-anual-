@@ -23,7 +23,7 @@ import {
   Layers
 } from "lucide-react";
 import { LeadFormData } from "../types";
-import { CALENDAR_CAMPAIGNS, YEAR_ROUND_LECTURES, HEALTH_ACTIONS } from "../data";
+import { CALENDAR_CAMPAIGNS, YEAR_ROUND_LECTURES, HEALTH_ACTIONS, NR_TRAININGS } from "../data";
 import { saveQuoteToFirestore } from "../lib/firebase";
 
 interface LeadModalProps {
@@ -73,6 +73,16 @@ const buildAllThemes = (): DynamicThemeItem[] => {
           badge: cat.category,
         });
       }
+    });
+  });
+
+  // Add NR trainings
+  NR_TRAININGS.forEach((nr) => {
+    items.push({
+      id: `nr-${nr.code.toLowerCase()}`,
+      title: `${nr.code} – ${nr.title}`,
+      category: "Treinamentos Normativos (NRs)",
+      badge: `${nr.code} • ${nr.badge || "Normativo"}`,
     });
   });
 
@@ -130,7 +140,20 @@ function detectInitialContext(interest: string): {
     }
   }
 
-  // 3. Check if it directly matches a specific theme title
+  // 3. Check if interest matches an NR training
+  for (const nr of NR_TRAININGS) {
+    if (lower.includes(nr.code.toLowerCase()) || lower.includes(nr.title.toLowerCase())) {
+      const nrTheme = ALL_LECTURE_THEMES.find((t) => t.id === `nr-${nr.code.toLowerCase()}`);
+      return {
+        campaignName: null,
+        categoryName: "Treinamentos Normativos (NRs)",
+        initialThemeId: nrTheme ? nrTheme.id : "outro",
+        initialCustomText: "",
+      };
+    }
+  }
+
+  // 4. Check if it directly matches a specific theme title
   const directMatch = ALL_LECTURE_THEMES.find(
     (t) => t.title.toLowerCase().includes(lower) || lower.includes(t.title.toLowerCase())
   );

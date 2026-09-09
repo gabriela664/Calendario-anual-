@@ -653,20 +653,12 @@ export const FAQS: FaqItem[] = [
     answer: "Sim, o Calendário Anual de Saúde e Palestras é altamente flexível. Estruturamos a proposta ideal de acordo com a quantidade de colaboradores e filiais, atendendo desde pequenas empresas até grandes indústrias."
   },
   {
-    question: "As campanhas podem ser presenciais ou online?",
-    answer: "Ambas. Oferecemos palestras e materiais em formato híbrido (presencial na sua sede ou online por videoconferência/plataforma exclusiva) para garantir que colaboradores remotos ou de turnos variados também participem."
-  },
-  {
     question: "A unidade móvel atende toda a região?",
     answer: "Nossa Unidade Móvel está equipada e homologada para ir diretamente até a sede da sua empresa, otimizando o tempo dos funcionários e evitando deslocamentos externos. Consulte nossa equipe comercial sobre a área geográfica de cobertura para deslocamento físico."
   },
   {
     question: "É possível personalizar o calendário de campanhas?",
     answer: "Com certeza. Embora sugerimos um calendário nacional consagrado (como Outubro Rosa, Novembro Azul), nós mapeamos as necessidades específicas da sua empresa para focar em temas mais urgentes como ergonomia, estresse ou vacinação conforme seu setor."
-  },
-  {
-    question: "A empresa recebe documentação das ações?",
-    answer: "Sim. Todo evento gera evidências documentais como listas de presença, fotos de realização, certificados e relatórios técnicos. Esses arquivos servem de evidências para o eSocial, comitês de CIPA, auditorias de ISO, e fiscalizações trabalhistas."
   },
   {
     question: "Os exames estão inclusos ou podem ser contratados conforme a necessidade?",

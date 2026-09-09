@@ -73,6 +73,7 @@ export default function NovembroAzulBlog({
         url: "https://requesst.com.br/logo.png",
       },
     },
+    image: "https://reque.bitrix24.com.br/docs/pub/58ce318134834840af644fc908e03eeb/showFile?token=8ybgyaj8zd6u",
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id":
@@ -125,9 +126,9 @@ export default function NovembroAzulBlog({
         </div>
       </header>
 
-      {/* HERO SECTION / CABEÇALHO */}
-      <section className="bg-gradient-to-b from-white via-blue-50/40 to-[#F8FAFC] border-b border-blue-100 pt-6 pb-10 px-4 sm:px-6 md:px-12">
-        <div className="max-w-4xl mx-auto space-y-5">
+      {/* HERO SECTION / CABEÇALHO COM IMAGEM DE CAPA DE FUNDO E ESCRITAS SOBREPOSTAS */}
+      <section className="bg-gradient-to-b from-white via-blue-50/40 to-[#F8FAFC] border-b border-blue-100 pt-5 pb-8 px-4 sm:px-6 md:px-12">
+        <div className="max-w-4xl mx-auto space-y-4">
           
           {/* Categorias & Badges */}
           <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -147,14 +148,38 @@ export default function NovembroAzulBlog({
             </span>
           </div>
 
-          {/* TÍTULO PRINCIPAL */}
-          <div className="space-y-3">
-            <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-[1.15]">
-              Novembro Azul nas empresas: 8 ações para mostrar que o cuidado não termina em novembro
-            </h1>
-            <p className="text-xs text-slate-500 font-semibold">
-              Por Reque SST
-            </p>
+          {/* CAPA DE FUNDO COM AS ESCRITAS SOBREPOSTAS */}
+          <div className="pt-1">
+            <div className="relative rounded-3xl overflow-hidden shadow-md border border-blue-200/80 bg-slate-950 min-h-[340px] sm:min-h-[400px] md:min-h-[440px] flex items-center justify-start">
+              {/* Imagem de Fundo */}
+              <img
+                src="https://reque.bitrix24.com.br/docs/pub/58ce318134834840af644fc908e03eeb/showFile?token=8ybgyaj8zd6u"
+                alt="Novembro Azul nas empresas - Reque SST"
+                className="absolute inset-0 w-full h-full object-cover object-center"
+              />
+              
+              {/* Gradiente de proteção para legibilidade do texto */}
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/75 to-slate-950/30 sm:to-transparent" />
+
+              {/* Escritas Sobrepostas */}
+              <div className="relative z-10 p-6 sm:p-10 md:p-12 max-w-2xl space-y-3.5 text-white">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/25 border border-blue-400/40 text-blue-200 text-[10px] sm:text-xs font-black uppercase tracking-wider backdrop-blur-xs">
+                  Novembro Azul 2026 • Reque SST
+                </div>
+
+                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-black text-white tracking-tight leading-[1.18] drop-shadow-sm">
+                  Novembro Azul nas empresas: 8 ações para mostrar que o cuidado não termina em novembro
+                </h1>
+
+                <p className="text-xs sm:text-sm md:text-base text-blue-100 font-medium leading-relaxed max-w-xl">
+                  Mais do que usar azul, uma campanha corporativa pode criar conversas reais, estimular o autocuidado masculino e facilitar o acesso dos colaboradores à prevenção contínua.
+                </p>
+
+                <p className="text-xs text-slate-300 font-semibold pt-1">
+                  Por Reque SST
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* BLOCO DE PROVOCAÇÃO E ABERTURA */}
