@@ -267,6 +267,8 @@ export const CALENDAR_CAMPAIGNS: MonthCampaign[] = [
     campaign: "Dezembro Vermelho",
     description: "Mobilização nacional na prevenção do HIV/Aids e outras ISTs.",
     color: "#FEE2E2",
+    freeMaterialUrl: "/blog/dezembro-vermelho-rh",
+    freeMaterialLabel: "Acessar Guia RH",
     recommendedLectures: [
       "Palestra/Treinamento tema Diversidade e Inclusão",
       "ISTs e Prevenção ao HIV/Aids",

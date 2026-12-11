@@ -47,6 +47,8 @@ import LeadModal from "./components/LeadModal";
 import OutubroRosaBlog from "./components/OutubroRosaBlog";
 import SetembroAmareloBlog from "./components/SetembroAmareloBlog";
 import NovembroAzulBlog from "./components/NovembroAzulBlog";
+import DezembroVermelhoBlog from "./components/DezembroVermelhoBlog";
+import ActionsPhotoAlbum from "./components/ActionsPhotoAlbum";
 
 // Authentic Awareness Ribbon SVG component
 function AwarenessRibbon({
@@ -120,7 +122,7 @@ function getCampaignRibbon(month: string) {
 }
 
 export default function App() {
-  const [currentView, setCurrentView] = React.useState<"catalog" | "outubro-rosa" | "setembro-amarelo" | "novembro-azul">(() => {
+  const [currentView, setCurrentView] = React.useState<"catalog" | "outubro-rosa" | "setembro-amarelo" | "novembro-azul" | "dezembro-vermelho">(() => {
     if (typeof window !== "undefined") {
       const path = window.location.pathname.toLowerCase();
       const hash = window.location.hash.toLowerCase();
@@ -132,6 +134,9 @@ export default function App() {
       }
       if (path.includes("novembro-azul") || hash.includes("novembro-azul")) {
         return "novembro-azul";
+      }
+      if (path.includes("dezembro-vermelho") || hash.includes("dezembro-vermelho")) {
+        return "dezembro-vermelho";
       }
     }
     return "catalog";
@@ -168,6 +173,9 @@ export default function App() {
       } else if (path.includes("novembro-azul") || hash.includes("novembro-azul")) {
         setCurrentView("novembro-azul");
         window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (path.includes("dezembro-vermelho") || hash.includes("dezembro-vermelho")) {
+        setCurrentView("dezembro-vermelho");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
         setCurrentView("catalog");
       }
@@ -201,6 +209,14 @@ export default function App() {
       window.history.pushState(null, "", "/blog/novembro-azul-nas-empresas");
     }
     setCurrentView("novembro-azul");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const navigateToDezembroVermelho = () => {
+    if (typeof window !== "undefined") {
+      window.history.pushState(null, "", "/blog/dezembro-vermelho-rh");
+    }
+    setCurrentView("dezembro-vermelho");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -354,6 +370,22 @@ export default function App() {
       <NovembroAzulBlog
         onBackToCatalog={navigateToCatalog}
       />
+    );
+  }
+
+  if (currentView === "dezembro-vermelho") {
+    return (
+      <>
+        <DezembroVermelhoBlog
+          onBackToCatalog={navigateToCatalog}
+          onRequestProposal={(topic) => openProposalModal(topic || "Dezembro Vermelho")}
+        />
+        <LeadModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          defaultInterest={selectedInterestForModal}
+        />
+      </>
     );
   }
 
@@ -551,6 +583,17 @@ export default function App() {
                           >
                             <Download className="h-3 w-3" />
                             <span>{cal.freeMaterialLabel || "Acessar Artigo"}</span>
+                            <ArrowRight className="h-2.5 w-2.5 opacity-80" />
+                          </button>
+                        ) : cal.month === "Dezembro" || cal.freeMaterialUrl.includes("dezembro-vermelho") ? (
+                          <button
+                            type="button"
+                            onClick={navigateToDezembroVermelho}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[10px] shadow-sm transition-all cursor-pointer font-bold ${getDownloadColor(cal.month)}`}
+                            id="calendar-access-dezembro-vermelho-btn"
+                          >
+                            <Download className="h-3 w-3" />
+                            <span>{cal.freeMaterialLabel || "Acessar Guia RH"}</span>
                             <ArrowRight className="h-2.5 w-2.5 opacity-80" />
                           </button>
                         ) : (
@@ -966,6 +1009,11 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* ÁLBUM DE FOTOS DAS AÇÕES */}
+        <ActionsPhotoAlbum
+          onRequestAction={(topic) => openProposalModal(topic)}
+        />
 
         {/* SECTION 5: THE FAQ (DÚVIDAS) */}
         <section
